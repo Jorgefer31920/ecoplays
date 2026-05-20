@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retos Semanales - Basurin</title>
+  <link rel="stylesheet" href="../../Css/a.css">
+  <link rel="stylesheet" href="../../Css/RetosSemanales/retos.css">
+  <link rel="icon" type="image/png" href="../../Imagenes/Basurin.png">
+  <script src="../../Javascript/Header/header.js"></script>
+</head>
+<body>
+
+  <div class="page">
+
+    <h1>📋 Retos Semanales</h1>
+
+    <div class="topbar">
+      <div class="pill"><b>Semana:</b> <span id="weekNum">1</span></div>
+      <div class="pill"><b>Completados:</b> <span id="doneCount">0</span> / 5</div>
+      <div class="pill"><b>Puntaje (0–10):</b> <span id="score">0</span></div>
+    </div>
+
+    <div id="challengeCard">
+      <table id="retosTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Reto de la semana</th>
+            <th>Completado</th>
+          </tr>
+        </thead>
+        <tbody id="retosBody"></tbody>
+      </table>
+      <button id="btnTerminar">Terminar semana</button>
+    </div>
+
+    <div id="results">
+      <h3>Semanas anteriores</h3>
+      <div id="historyList">
+        <p class="empty-msg">Aún no has terminado ninguna semana.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal de resultado -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h2>¡Semana registrada!</h2>
+      <div class="modal-score" id="modalScore">0</div>
+      <div class="modal-sub" id="modalSub">completaste 0 de 5 retos</div>
+      <button id="btnModalContinue">Siguiente semana →</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const BANK = [
+    { id:  1, label: "Separa tus residuos en orgánicos, inorgánicos y reciclables toda la semana." },
+    { id:  2, label: "Lleva tu propia bolsa reutilizable al supermercado." },
+    { id:  3, label: "Reutiliza una botella de plástico como maceta o contenedor." },
+    { id:  4, label: "Composta los restos orgánicos de tu cocina." },
+    { id:  5, label: "Rechaza popotes y cubiertos desechables en restaurantes." },
+    { id:  6, label: "Realiza una limpieza de 15 minutos en tu colonia o parque cercano." },
+    { id:  7, label: "Aprende a identificar los 7 tipos de plástico reciclable." },
+    { id:  8, label: "Dona ropa o juguetes que ya no uses a una organización." },
+    { id:  9, label: "Usa envases rellenables para detergente o shampoo." },
+    { id: 10, label: "Evita comprar al menos 3 productos con empaques excesivos." },
+    { id: 11, label: "Lleva residuos electrónicos a un punto de recolección autorizado." },
+    { id: 12, label: "Usa el transporte público o bicicleta al menos un día de la semana." },
+    { id: 13, label: "Apaga las luces y desenchufa aparatos que no estés usando." },
+    { id: 14, label: "Compra al menos un producto a granel para reducir empaques." },
+    { id: 15, label: "Usa el reverso de hojas impresas como borrador o notas." },
+    { id: 16, label: "Lleva una botella de agua reutilizable toda la semana." },
+    { id: 17, label: "Evita el uso de vasos y platos desechables en casa." },
+    { id: 18, label: "Investiga un centro de reciclaje cercano a tu ciudad." },
+    { id: 19, label: "Revisa qué objetos acepta el servicio de reciclaje de tu municipio." },
+    { id: 20, label: "Crea una manualidad o decoración con materiales reciclados." },
+    { id: 21, label: "Comparte una publicación educativa sobre reciclaje en redes sociales." },
+    { id: 22, label: "Planta una semilla o cuida una planta en casa esta semana." },
+    { id: 23, label: "Prepara al menos 2 comidas usando sobras de días anteriores." },
+    { id: 24, label: "Lava y seca latas y botellas antes de depositarlas en el reciclaje." },
+    { id: 25, label: "Sustituye un producto desechable de uso diario por uno reutilizable." },
+    { id: 26, label: "Lee un artículo o ve un video sobre economía circular." },
+    { id: 27, label: "Desconecta cargadores y aparatos en standby cuando no los uses." },
+    { id: 28, label: "Recoge al menos 5 piezas de basura que encuentres en tu camino." },
+    { id: 29, label: "Usa servilletas de tela en lugar de servilletas de papel." },
+    { id: 30, label: "Investiga el tiempo de degradación de 5 materiales distintos y compártelo." },
+  ];
+
+  const TOTAL_WEEK = 5;
+  const LS_POOL    = "retos_pool";
+  const LS_CURRENT = "retos_current";
+  const LS_WEEK    = "retos_week";
+  const LS_HISTORY = "retos_history";
+
+  /* ── helpers de localStorage ── */
+  function load(key, fallback) {
+    try { const v = localStorage.getItem(key); return v !== null ? JSON.parse(v) : fallback; }
+    catch { return fallback; }
+  }
+  function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* ── estado ── */
+  let pool    = load(LS_POOL,    null);
+  let current = load(LS_CURRENT, null);
+  let week    = load(LS_WEEK,    1);
+  let history = load(LS_HISTORY, []);
+
+  /* primera vez o pool vacío: inicializar */
+  if (!pool || pool.length === 0) {
+    pool = shuffle(BANK.map(r => r.id));
+    save(LS_POOL, pool);
+  }
+
+  if (!current || current.length === 0) {
+    current = pickNext();
+    save(LS_CURRENT, current);
+  }
+
+  function pickNext() {
+    if (pool.length < TOTAL_WEEK) {
+      // rellenar con los IDs que ya se usaron para completar los 30
+      const usedIds = new Set(pool);
+      const allIds  = shuffle(BANK.map(r => r.id).filter(id => !usedIds.has(id)));
+      pool = [...pool, ...allIds];
+    }
+    const chosen = pool.splice(0, TOTAL_WEEK);
+    save(LS_POOL, pool);
+    return chosen.map(id => ({ id, done: false }));
+  }
+
+  /* ── DOM ── */
+  const elWeek      = document.getElementById("weekNum");
+  const elDone      = document.getElementById("doneCount");
+  const elScore     = document.getElementById("score");
+  const retosBody   = document.getElementById("retosBody");
+  const btnTerminar = document.getElementById("btnTerminar");
+  const historyList = document.getElementById("historyList");
+  const modalOverlay = document.getElementById("modalOverlay");
+  const modalScore  = document.getElementById("modalScore");
+  const modalSub    = document.getElementById("modalSub");
+  const btnContinue = document.getElementById("btnModalContinue");
+
+  function getLabelById(id) {
+    return BANK.find(r => r.id === id)?.label ?? "";
+  }
+
+  function calcScore(done) {
+    return done * 2;
+  }
+
+  function countDone() {
+    return current.filter(r => r.done).length;
+  }
+
+  function updateHUD() {
+    const done = countDone();
+    elWeek.textContent  = week;
+    elDone.textContent  = done;
+    elScore.textContent = calcScore(done);
+  }
+
+  function renderTable() {
+    retosBody.innerHTML = "";
+    current.forEach((reto, i) => {
+      const tr = document.createElement("tr");
+      if (reto.done) tr.classList.add("done");
+
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td>${getLabelById(reto.id)}</td>
+        <td>
+          <div class="check-cell">
+            <input type="checkbox" ${reto.done ? "checked" : ""} data-idx="${i}" />
+          </div>
+        </td>
+      `;
+      retosBody.appendChild(tr);
+    });
+
+    retosBody.querySelectorAll("input[type=checkbox]").forEach(cb => {
+      cb.addEventListener("change", (e) => {
+        const idx = Number(e.target.dataset.idx);
+        current[idx].done = e.target.checked;
+        save(LS_CURRENT, current);
+        const tr = e.target.closest("tr");
+        tr.classList.toggle("done", current[idx].done);
+        updateHUD();
+      });
+    });
+
+    updateHUD();
+  }
+
+  function renderHistory() {
+    if (history.length === 0) {
+      historyList.innerHTML = `<p class="empty-msg">Aún no has terminado ninguna semana.</p>`;
+      return;
+    }
+    historyList.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Semana</th>
+            <th>Retos completados</th>
+            <th>Puntaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${history.map(h => `
+            <tr>
+              <td>Semana ${h.week}</td>
+              <td>${h.done} de ${h.total}</td>
+              <td>${h.score} / 10</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  /* ── terminar semana ── */
+  btnTerminar.addEventListener("click", () => {
+    const done  = countDone();
+    const score = calcScore(done);
+
+    history.unshift({ week, score, done, total: TOTAL_WEEK });
+    save(LS_HISTORY, history);
+
+    modalScore.textContent = score;
+    modalSub.textContent   = `completaste ${done} de ${TOTAL_WEEK} retos`;
+    modalOverlay.classList.add("open");
+  });
+
+  btnContinue.addEventListener("click", () => {
+    week++;
+    save(LS_WEEK, week);
+
+    current = pickNext();
+    save(LS_CURRENT, current);
+
+    modalOverlay.classList.remove("open");
+    renderTable();
+    renderHistory();
+  });
+
+  /* ── init ── */
+  renderTable();
+  renderHistory();
+})();
+</script>
+
+</body>
+</html>

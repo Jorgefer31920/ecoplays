@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basurin</title>
+    <link rel="stylesheet" type="text/css" href="../../Css/a.css">
+    <link rel="stylesheet" href="../../Css/datos/d.css">
+    <link rel="stylesheet" href="../../Css/datos/datos.css">
+     <link rel="icon" type="image/png" href="../../Imagenes/Basurin.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ 
+    <script src="../../Javascript/Header/header.js"></script>
+</head>
+<body>
+       
+    
+     <section>
+        <h2>
+             Recolección de residuos sólidos urbanos
+        </h2>
+        <p>
+            Durante 2022, la cantidad promedio diaria de RSU recolectados en México fue de 108 146 toneladas (t), de las cuales 66.7% fue mediante el sistema de recolección casa por casa; 24.9%, en un punto de recolección establecido y 8.4%, mediante sistema de contenedores. Una tercera parte de recoleccíon se concentro en 3 entidades: Ciudad de México, con 15 557 (t) (14.4%); México, con 11227(10.4%) y Jalisco, con 8 814 t (8.2%)  AGREGAR MAPA 1
+        </p>
+         <table id="tablaEstados">
+            <thead>
+            <tr>
+                <th>Color</th>
+                <th>Estado</th>
+                <th>Toneladas/día</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+          
+     </section>
+     <section>
+        <h2>
+            Estaciones de tranferencia de residuos sólidos urbanos
+        </h2>
+        <p>
+            En 2022, se registraron 132 estaciones de transferencia, distribuidas en 123 municipios o demarcaciones territoriales del país, de las cuales 43 contaban con función de separacion de materiales. La canridad promedio diaria que se separó en estas estaciones fue de 1254 toneladas: 2.5% correspondío a Polietileno Tereflatato PET AGREGAR MAPA
+        </p>
+        <canvas id="miGrafica"></canvas>    
+         
+     </section>
+     <section>
+        <h2>
+            Plantas de tratamiento de residuos sólidos urbanos
+        </h2>
+        <p>
+            Para 2022, la cantidad promedio diaria de residuos enviados a plantas de tratamiento fue de 5 661 t, de las cuales se recuperaron, en promedio, 2394 t por dia, lo que representó 42.3%. Entre los materiales mayormente recuperados se encuentran: Combustibles Derivados de Residuos (CDR), con 54.6%; materia orgánica, con 39.9%; otros, con 2.8% y PET, con 1.0%
+            Únicamente 83 municipios o demarcaciones territoriales del país, distribuidos en 19 entidades federativas, enviaron residuos a alguna de las 48 plantas de tratamiento. Las otras 13 entidades federativas reportaron no contar con plantas de tratamiento en ninguno de sus municipios.
+            AGREGAR IMAGEN
+        </p>
+        <canvas id="miGrafica2"></canvas> 
+     </section>
+     <section>
+        <h2>
+            Sitios de disposición final
+        </h2>
+        <p>
+            Durante 2022, se registró la existencia de 2250 sitios de disposición final distribuidos en el país. Fue Oaxaca la entidad con mayor cantidad, con un total de 432
+            El total de sitios de disposición final a nivel nacional que utilizaron algún sistema de impermeabilizacion fue de 802 (35.46%). Entre ellos, el más común fue el de geomembrana (41.0%), seguido por sueldo natural con sales minerales (34.7%) y el arcilla compactada (22.8%)
+        </p>
+        <table id="tablaDisposicion">
+            <thead>
+            <tr>
+                <th>Color</th>
+                <th>Estado</th>
+                <th>Número de sitios</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>       
+     </section>
+     <section>
+        <h2>
+            Centros de acopio de materiales reciclabes
+        </h2>
+        <p>
+            En 2022, de los 2 475 municipios y demarcaciones territoriales del país, 62 reportaron contar con centros de acopio de materiales reciclables (2.5%). En ellos, se registraron 874 instalaciones para este fin, las cuales se concentraron principalmente en Ciudad de México, Querétaro, Aguascalientes y Jalisco. Estas entidades, en conjunto, reportaron 805 centros de acopio de materiales reciclables (92.1%)
+            En promedio, los centros de acopio recibieron diariamente 31.6 t materiales reciclables, de los cuales 25.2 t (79.9%) correspondieron a papel-carton, PET y vidrio 
+            AGREGAR IMAGEN
+        </p>
+        <canvas id="miGrafica3"></canvas>
+        <P>
+            Durante 2022, Aguascalientes fue la entidad con el mayor promedio diario de materiales reciclables recibidos en los centros de acopio, con 14,6 t (46.3%); le siguieron Jalisco, Quintana Roo y Veracruz; en conjunto, estas cuatro entidades concentraron 27.2 t diarios, equivalentes a 86.3% del total nacional. 
+        </P>
+     </section>
+     <script src="../../Javascript/Datos/datos.js"></script>
+</body>
+</html>

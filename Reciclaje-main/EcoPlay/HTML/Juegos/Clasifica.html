@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Juego: Clasifica (Prototipo)</title>
+
+  <style>
+    :root{
+      --green-strong: #2e7d32;   /* verde fuerte */
+      --green-dark:   #1b5e20;   /* verde oscuro */
+      --card: #ffffff;
+      --soft: rgba(255,255,255,0.85);
+      --shadow: 0 10px 25px rgba(0,0,0,0.10);
+      --shadow2: 0 6px 16px rgba(0,0,0,0.10);
+    }
+
+    body {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      margin: 0;
+      text-align: center;
+      background: linear-gradient(#e8f5e9, #c8e6c9);
+      color: #111;
+    }
+
+    /* Contenedor general para que se vea centrado como el otro juego */
+    .page{
+      width: 95%;
+      max-width: 1100px;
+      margin: 18px auto 26px;
+    }
+
+    /* Título estilo “juego” */
+    h1 {
+      margin: 6px 0 14px;
+      font-size: 44px;
+      letter-spacing: 2px;
+      font-weight: 900;
+      text-transform: uppercase;   /* CLASIFICA */
+      color: var(--green-dark);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+    }
+
+    /* Barra superior con píldoras centradas */
+    .topbar {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 0 auto 14px;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 999px;
+      padding: 10px 14px;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      box-shadow: var(--shadow2);
+      font-size: 14px;
+    }
+
+    .pill b{
+      color: var(--green-dark);
+    }
+
+    /* Botones estilo verde */
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: var(--green-strong);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: var(--shadow2);
+    }
+    button:hover { background: var(--green-dark); }
+
+    .msg { min-height: 18px; font-weight: 700; }
+    .ok { color: #0a7a0a; }
+    .bad { color: #b00020; }
+
+    /* Área de juego (tarjeta grande) */
+    #playArea {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      border: 2px solid rgba(0,0,0,0.12);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.92);
+      overflow: hidden;
+      margin-top: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Items */
+    .item {
+      position: absolute;
+      padding: 8px 12px;
+      border: 1px solid rgba(0,0,0,0.18);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.95);
+      cursor: grab;
+      user-select: none;
+      font-size: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      white-space: nowrap;
+    }
+    .item:active { cursor: grabbing; }
+    .item.done { opacity: 0.45; filter: grayscale(0.6); pointer-events: none; }
+
+    /* Botes */
+    #binsRow {
+      display: flex;
+      gap: 18px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .bin {
+      width: 260px;
+      border: 2px dashed rgba(0,0,0,0.25);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      background: rgba(255,255,255,0.92);
+      box-shadow: var(--shadow2);
+    }
+    .bin.dragover {
+      border-color: var(--green-dark);
+      background: rgba(46,125,50,0.08);
+    }
+
+    .bin img {
+      width: 160px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+      pointer-events: none;
+    }
+    .bin h3 {
+      margin: 6px 0 0;
+      color: #111;
+      font-weight: 900;
+    }
+
+    /* Resultados (verde más fuerte y centrado) */
+    #results {
+      margin: 18px auto 0;
+      max-width: 980px;
+      border-radius: 18px;
+      padding: 16px 14px;
+      background: rgba(46,125,50,0.14); /* verde fuerte suave */
+      border: 1px solid rgba(27,94,32,0.25);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    #results h3{
+      margin: 0 0 10px;
+      color: var(--green-dark);
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+    #results .row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center; /* centrado */
+    }
+    #results .box {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.10);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 180px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      font-weight: 700;
+    }
+    #results p{
+      margin-top: 10px;
+      color: #1f2a1f;
+    }
+    .btn-menu {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 24px;
+      border-radius: 10px;
+      background: var(--green-strong);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow2);
+    }
+    .btn-menu:hover { background: var(--green-dark); }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <h1>♻️ CLASIFICA</h1>
+
+    <div class="topbar">
+      <div class="pill"><b>Tiempo:</b> <span id="timeLeft">01:00</span></div>
+      <div class="pill"><b>Puntaje (0–10):</b> <span id="score">0</span></div>
+      <div class="pill"><b>Aciertos:</b> <span id="hits">0</span></div>
+      <div class="pill"><b>Fallos:</b> <span id="misses">0</span></div>
+      <button id="btnStart">Iniciar</button>
+      <button id="btnReset">Reiniciar</button>
+      <span class="msg" id="msg"></span>
+    </div>
+
+    <div id="playArea"></div>
+
+    <div id="binsRow">
+      <div class="bin" data-bin="organico">
+        <img id="imgOrganico" alt="Bote orgánico" />
+        <h3>Orgánicos</h3>
+      </div>
+
+      <div class="bin" data-bin="inorganico">
+        <img id="imgInorganico" alt="Bote inorgánico" />
+        <h3>Inorgánicos</h3>
+      </div>
+
+      <div class="bin" data-bin="reciclable">
+        <img id="imgReciclable" alt="Bote reciclable" />
+        <h3>Reciclables</h3>
+      </div>
+    </div>
+
+    <div id="results">
+      <h3>Resultados</h3>
+      <div class="row">
+        <div class="box">✅ Aciertos: <b id="finalHits">0</b></div>
+        <div class="box">❌ Fallos: <b id="finalMisses">0</b></div>
+        <div class="box">🏁 Puntaje final: <b id="finalScore">0</b> / 10</div>
+      </div>
+      <p>
+        El juego termina al llegar a 00:00 o cuando se clasifiquen los 15 objetos.
+      </p>
+      <a href="juegos.html" class="btn-menu">← Volver al menú</a>
+    </div>
+
+  </div>
+
+<script>
+(() => {
+  const TOTAL_ITEMS = 15;
+  const GAME_SECONDS = 60;
+
+  const BIN_IMAGES = {
+    organico: "../../Imagenes/BoteOrganico.png",
+    inorganico: "../../Imagenes/BoteInorganico.png",
+    reciclable: "../../Imagenes/BoteReciclable.png"
+  };
+
+  const ALL_ITEMS = [
+    // ORGÁNICOS
+    { id: "o1",  label: "🍌 Cáscara de plátano",   cat: "organico" },
+    { id: "o2",  label: "🍎 Corazón de manzana",   cat: "organico" },
+    { id: "o3",  label: "🥬 Restos de verdura",    cat: "organico" },
+    { id: "o4",  label: "🍞 Pan viejo",            cat: "organico" },
+    { id: "o5",  label: "🥚 Cáscara de huevo",     cat: "organico" },
+    { id: "o6",  label: "☕ Filtro de café usado", cat: "organico" },
+    { id: "o7",  label: "🍃 Hojas secas",          cat: "organico" },
+    { id: "o8",  label: "🍚 Restos de comida",     cat: "organico" },
+    { id: "o9",  label: "🍊 Cáscara de naranja",   cat: "organico" },
+    { id: "o10", label: "🍉 Cáscara de sandía",    cat: "organico" },
+
+    // INORGÁNICOS
+    { id: "n1",  label: "🧷 Toallita húmeda",      cat: "inorganico" },
+    { id: "n2",  label: "🧃 Envoltura metalizada", cat: "inorganico" },
+    { id: "n3",  label: "🚬 Colilla de cigarro",   cat: "inorganico" },
+    { id: "n4",  label: "🥡 Unicel sucio",         cat: "inorganico" },
+    { id: "n5",  label: "🧴 Popote (plástico)",    cat: "inorganico" },
+    { id: "n6",  label: "🧤 Guante desechable",    cat: "inorganico" },
+    { id: "n7",  label: "🍼 Pañal desechable",     cat: "inorganico" },
+    { id: "n8",  label: "🪥 Cepillo de dientes",   cat: "inorganico" },
+    { id: "n9",  label: "🧻 Papel sanitario usado",cat: "inorganico" },
+    { id: "n10", label: "🧯 Curita (bandita)",     cat: "inorganico" },
+
+    // RECICLABLES
+    { id: "r1",  label: "🥤 Botella PET limpia",   cat: "reciclable" },
+    { id: "r2",  label: "🥫 Lata de aluminio",     cat: "reciclable" },
+    { id: "r3",  label: "📦 Cartón limpio",        cat: "reciclable" },
+    { id: "r4",  label: "📰 Periódico",            cat: "reciclable" },
+    { id: "r5",  label: "📄 Revista",              cat: "reciclable" },
+    { id: "r6",  label: "🍾 Botella de vidrio",    cat: "reciclable" },
+    { id: "r7",  label: "🧴 Envase plástico limpio",cat:"reciclable" },
+    { id: "r8",  label: "🥛 Tetra Pak (limpio)",   cat: "reciclable" },
+    { id: "r9",  label: "📃 Hoja de papel",        cat: "reciclable" },
+    { id: "r10", label: "🧴 Botella de shampoo vacía", cat: "reciclable" },
+  ];
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function pickRandomUnique(arr, n) {
+    return shuffle(arr).slice(0, n);
+  }
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function calcScore(hits, total) {
+    return Math.round((hits / total) * 10);
+  }
+
+  function rectsOverlap(a, b) {
+    return !(
+      a.x + a.w <= b.x ||
+      b.x + b.w <= a.x ||
+      a.y + a.h <= b.y ||
+      b.y + b.h <= a.y
+    );
+  }
+
+  function placeNonOverlapping(el, placedRects, areaW, areaH) {
+    const margin = 14;
+    const minGap = 18;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+
+    for (let t = 0; t < 450; t++) {
+      const x = margin + Math.floor(Math.random() * Math.max(1, areaW - w - margin));
+      const y = margin + Math.floor(Math.random() * Math.max(1, areaH - h - margin));
+      const candidate = { x, y, w: w + minGap, h: h + minGap };
+
+      let collides = false;
+      for (const r of placedRects) {
+        if (rectsOverlap(candidate, r)) { collides = true; break; }
+      }
+
+      if (!collides) {
+        placedRects.push(candidate);
+        el.style.left = x + "px";
+        el.style.top  = y + "px";
+        return true;
+      }
+    }
+
+    el.style.left = margin + "px";
+    el.style.top  = margin + "px";
+    return false;
+  }
+
+  let running = false;
+  let time = GAME_SECONDS;
+  let timerId = null;
+
+  let hits = 0;
+  let misses = 0;
+
+  const solved = new Set();
+  let current = [];
+
+  const playArea = document.getElementById("playArea");
+  const elTimeLeft = document.getElementById("timeLeft");
+  const elScore = document.getElementById("score");
+  const elHits = document.getElementById("hits");
+  const elMisses = document.getElementById("misses");
+  const msg = document.getElementById("msg");
+
+  const finalHits = document.getElementById("finalHits");
+  const finalMisses = document.getElementById("finalMisses");
+  const finalScore = document.getElementById("finalScore");
+
+  const btnStart = document.getElementById("btnStart");
+  const btnReset = document.getElementById("btnReset");
+
+  document.getElementById("imgOrganico").src = BIN_IMAGES.organico;
+  document.getElementById("imgInorganico").src = BIN_IMAGES.inorganico;
+  document.getElementById("imgReciclable").src = BIN_IMAGES.reciclable;
+
+  function setMsg(text, ok = true) {
+    msg.textContent = text;
+    msg.className = "msg " + (ok ? "ok" : "bad");
+    if (text) setTimeout(() => { if (msg.textContent === text) msg.textContent = ""; }, 900);
+  }
+
+  function updateHUD() {
+    elTimeLeft.textContent = formatTime(time);
+    elHits.textContent = hits;
+    elMisses.textContent = misses;
+
+    const score = calcScore(hits, TOTAL_ITEMS);
+    elScore.textContent = score;
+
+    finalHits.textContent = hits;
+    finalMisses.textContent = misses;
+    finalScore.textContent = score;
+  }
+
+  function clearPlayArea() {
+    playArea.innerHTML = "";
+  }
+
+  function placeItemsNonOverlapping() {
+    clearPlayArea();
+
+    current.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "item";
+      div.id = item.id;
+      div.draggable = true;
+      div.dataset.cat = item.cat;
+      div.textContent = item.label;
+
+      div.addEventListener("dragstart", (e) => {
+        if (!running) { e.preventDefault(); return; }
+        if (solved.has(item.id)) { e.preventDefault(); return; }
+        e.dataTransfer.setData("text/plain", item.id);
+
+        div.style.zIndex = "999";
+        setTimeout(() => (div.style.zIndex = ""), 0);
+      });
+
+      playArea.appendChild(div);
+    });
+
+    const placedRects = [];
+    const areaW = playArea.clientWidth;
+    const areaH = playArea.clientHeight;
+
+    const ids = shuffle(current.map(x => x.id));
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      placeNonOverlapping(el, placedRects, areaW, areaH);
+    });
+  }
+
+  function onDrop(binCat, itemId) {
+    if (!running) return;
+
+    const el = document.getElementById(itemId);
+    if (!el) return;
+
+    if (solved.has(itemId)) return;
+
+    const realCat = el.dataset.cat;
+
+    solved.add(itemId);
+
+    el.classList.add("done");
+    el.draggable = false;
+    el.style.cursor = "default";
+
+    if (realCat === binCat) {
+      hits++;
+      setMsg("✅ Correcto", true);
+    } else {
+      misses++;
+      setMsg("❌ Incorrecto", false);
+    }
+
+    updateHUD();
+
+    if ((hits + misses) === TOTAL_ITEMS) {
+      endGame(true);
+    }
+  }
+
+  function setupBins() {
+    document.querySelectorAll(".bin").forEach(bin => {
+      const cat = bin.dataset.bin;
+
+      bin.addEventListener("dragover", (e) => {
+        if (!running) return;
+        e.preventDefault();
+        bin.classList.add("dragover");
+      });
+
+      bin.addEventListener("dragleave", () => {
+        bin.classList.remove("dragover");
+      });
+
+      bin.addEventListener("drop", (e) => {
+        if (!running) return;
+        e.preventDefault();
+        bin.classList.remove("dragover");
+        const itemId = e.dataTransfer.getData("text/plain");
+        onDrop(cat, itemId);
+      });
+    });
+  }
+
+  function startGame() {
+    if (running) return;
+
+    running = true;
+    btnStart.disabled = true;
+    setMsg("¡Empieza! Tienes 1 minuto…", true);
+
+    timerId = setInterval(() => {
+      time--;
+      elTimeLeft.textContent = formatTime(time);
+
+      if (time <= 0) {
+        endGame(false);
+      }
+    }, 1000);
+  }
+
+  function endGame(completedAll = false) {
+    running = false;
+    btnStart.disabled = false;
+
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+
+    playArea.querySelectorAll(".item").forEach(it => {
+      it.draggable = false;
+      it.style.cursor = "default";
+    });
+
+    if (completedAll) {
+      updateHUD();
+      setMsg("🎉 ¡Clasificaste todos! Tiempo pausado.", true);
+    } else {
+      time = 0;
+      updateHUD();
+      setMsg("⏱️ Tiempo terminado. Revisa tus resultados.", true);
+    }
+  }
+
+  function resetGame() {
+    running = false;
+    btnStart.disabled = false;
+
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+
+    time = GAME_SECONDS;
+    hits = 0;
+    misses = 0;
+    solved.clear();
+
+    current = pickRandomUnique(ALL_ITEMS, TOTAL_ITEMS);
+
+    placeItemsNonOverlapping();
+    updateHUD();
+    setMsg("Listo. Presiona Iniciar.", true);
+  }
+
+  setupBins();
+  btnStart.addEventListener("click", startGame);
+  btnReset.addEventListener("click", resetGame);
+  resetGame();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* ===== JUEGOS - SELECCIÓN ===== */
+.juegos {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px auto;
+  max-width: 900px;
+  flex-wrap: wrap;
+}
+
+.juego {
+  width: 250px;
+  border-radius: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+
+.juego:hover {
+  transform: translateY(-6px);
+}
+
+.juego .icono {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.juego h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.juego p {
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  color: #444;
+  font-family: Georgia;
+}
+
+.juego a {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  color: white;
+  transition: opacity 0.2s;
+}
+
+.juego a:hover {
+  opacity: 0.85;
+}
+
+/* Colores por juego */
+.sopa {
+  background-color: #e3f2fd;
+  border: 2px solid #2196f3;
+}
+
+.sopa a {
+  background-color: #2196f3;
+}
+
+.atrapa {
+  background-color: #fff3e0;
+  border: 2px solid #ff9800;
+}
+
+.atrapa a {
+  background-color: #ff9800;
+}
+
+.clasifica {
+  background-color: #e8f8e8;
+  border: 2px solid #4caf50;
+}
+
+.clasifica a {
+  background-color: #4caf50;
+}
+
+/* Título de sección */
+section h2 {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 1.6rem;
+  color: #333;
+}

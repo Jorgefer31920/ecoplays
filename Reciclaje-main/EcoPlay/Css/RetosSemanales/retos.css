@@ -1,0 +1,188 @@
+/* ===== PÁGINA ===== */
+.page {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 16px 60px;
+}
+
+.page h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 24px;
+}
+
+/* ===== TOPBAR (píldoras de estado) ===== */
+.topbar {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.pill {
+  background: white;
+  border: 2px solid #4caf50;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-size: 0.95rem;
+  color: #333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* ===== TARJETAS SECCIÓN ===== */
+#challengeCard,
+#results {
+  background: white;
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  margin-bottom: 28px;
+}
+
+#results h3 {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+/* ===== TABLAS ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+
+thead tr {
+  background-color: #4caf50;
+  color: white;
+}
+
+thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+}
+
+tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: background 0.15s;
+}
+
+tbody tr:hover {
+  background-color: #f9fdf9;
+}
+
+tbody td {
+  padding: 12px 16px;
+  color: #444;
+  vertical-align: middle;
+}
+
+tbody tr.done td {
+  color: #2e7d32;
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+/* ===== CHECKBOX ===== */
+.check-cell {
+  display: flex;
+  justify-content: center;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #4caf50;
+  cursor: pointer;
+}
+
+/* ===== BOTÓN TERMINAR ===== */
+#btnTerminar {
+  display: block;
+  margin: 24px auto 0;
+  padding: 12px 36px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#btnTerminar:hover {
+  background-color: #388e3c;
+}
+
+/* ===== MENSAJE VACÍO ===== */
+.empty-msg {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 12px 0;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  background: white;
+  border-radius: 16px;
+  padding: 40px 48px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  max-width: 360px;
+  width: 90%;
+}
+
+.modal h2 {
+  font-size: 1.6rem;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.modal-score {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #4caf50;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.modal-sub {
+  font-size: 1rem;
+  color: #777;
+  margin-bottom: 28px;
+}
+
+#btnModalContinue {
+  padding: 12px 32px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#btnModalContinue:hover {
+  background-color: #388e3c;
+}

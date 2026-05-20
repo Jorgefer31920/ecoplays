@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sopa de Letras - Reciclaje</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(#e8f5e9, #c8e6c9);
+}
+
+h1 { color: #1b5e20; }
+
+/* ====== Topbar de info (pregunta + puntos) ====== */
+.topbar{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin: 10px auto 12px;
+    width: 90%;
+}
+.pill{
+    background: white;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,0.12);
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.12);
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+    font-size: 14px;
+}
+.pill b{ color:#1b5e20; }
+
+.question-box {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 80%;
+    margin: auto;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    gap: 5px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    border: 2px solid #2e7d32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.selected { background-color: #81c784; }
+
+.correct {
+    background-color: #1b5e20;
+    color: white;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #2e7d32;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover { background-color: #1b5e20; }
+
+.btn-menu {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 22px;
+    background-color: #2e7d32;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.btn-menu:hover { background-color: #1b5e20; }
+
+</style>
+</head>
+
+<body>
+
+<h1>♻️ Sopa de Letras - Reciclaje</h1>
+
+<!-- ====== Recuadros de pregunta y puntaje ====== -->
+<div class="topbar">
+    <div class="pill"><b>Pregunta:</b> <span id="qCount">1/4</span></div>
+    <div class="pill"><b>Puntaje (0–10):</b> <span id="score">0</span></div>
+    <div class="pill"><b>Correctas:</b> <span id="correctCount">0</span></div>
+</div>
+
+<div class="question-box">
+    <h2 id="question"></h2>
+    <button onclick="nextQuestion()">Siguiente pregunta</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<h3 id="result"></h3>
+<a href="juegos.html" class="btn-menu">← Volver al menú</a>
+
+<script>
+const questions = [
+    { q: "Proceso de convertir residuos en nuevos productos", a: "RECICLAJE" },
+    { q: "Color del contenedor para vidrio", a: "VERDE" },
+    { q: "Material que tarda mucho en degradarse", a: "PLASTICO" },
+    { q: "Acción de volver a usar algo", a: "REUTILIZAR" }
+];
+
+let current = 0;
+let selectedLetters = [];
+let selectedCells = [];
+
+/* ====== Puntaje y control ====== */
+let score = 0; // 0 a 10
+let solved = new Array(questions.length).fill(false);
+let correctAnswers = 0;
+
+/* ✅ NUEVO: valor por pregunta (enteros) => suman 10 */
+const pointsPerQuestion = [3, 3, 2, 2]; // total = 10
+
+const letters = [
+    "R","E","C","I","C","L","A","J","E","X",
+    "V","E","R","D","E","F","G","H","I","J",
+    "P","L","A","S","T","I","C","O","S","T",
+    "R","E","U","T","I","L","I","Z","A","R",
+    "U","V","W","X","Y","Z","A","B","C","D",
+    "E","F","G","H","I","J","K","L","M","N",
+    "O","P","Q","R","S","T","U","V","W","X",
+    "Y","Z","A","B","C","D","E","F","G","H",
+    "I","J","K","L","M","N","O","P","Q","R",
+    "S","T","U","V","W","X","Y","Z","A","B"
+];
+
+const grid = document.getElementById("grid");
+
+function createGrid() {
+    grid.innerHTML = "";
+    letters.forEach(letter => {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.textContent = letter;
+
+        cell.addEventListener("click", () => {
+            // Si ya resolviste la pregunta actual, ya no se cuenta nada
+            if (solved[current]) return;
+
+            cell.classList.toggle("selected");
+
+            if (cell.classList.contains("selected")) {
+                selectedLetters.push(letter);
+                selectedCells.push(cell);
+            } else {
+                resetSelection();
+            }
+
+            checkWord();
+        });
+
+        grid.appendChild(cell);
+    });
+}
+
+function resetSelection() {
+    selectedLetters = [];
+    selectedCells.forEach(c => c.classList.remove("selected"));
+    selectedCells = [];
+}
+
+/* ====== Puntaje con límites ====== */
+function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+function updateHUD(){
+    document.getElementById("qCount").textContent = (current + 1) + "/" + questions.length;
+    document.getElementById("correctCount").textContent = correctAnswers;
+    document.getElementById("score").textContent = score;
+}
+
+function checkWord() {
+    const word = questions[current].a;
+    const formed = selectedLetters.join("");
+
+    // ✅ Correcto
+    if (formed === word) {
+        document.getElementById("result").textContent = "¡Correcto! 🎉";
+
+        selectedCells.forEach(cell => cell.classList.add("correct"));
+
+        // Solo suma una vez por pregunta
+        if (!solved[current]) {
+            solved[current] = true;
+            correctAnswers++;
+
+            // ✅ SUMA el valor de ESTA pregunta (3,3,2,2)
+            score = clamp(score + pointsPerQuestion[current], 0, 10);
+
+            updateHUD();
+        }
+
+        selectedLetters = [];
+        selectedCells = [];
+        return;
+    }
+
+    // ❌ Fallo (cuando ya intentó una palabra del mismo largo y no coincide)
+    if (formed.length === word.length && formed !== word) {
+        document.getElementById("result").textContent = "Incorrecto 😅 (intenta de nuevo)";
+
+        // ❌ RESTA 1 por intento fallido
+        score = clamp(score - 1, 0, 10);
+        updateHUD();
+
+        resetSelection();
+    }
+}
+
+function loadQuestion() {
+    document.getElementById("question").textContent = questions[current].q;
+    document.getElementById("result").textContent = "";
+    resetSelection();
+    updateHUD();
+}
+
+function nextQuestion() {
+    current = (current + 1) % questions.length;
+    loadQuestion();
+}
+
+createGrid();
+loadQuestion();
+</script>
+
+</body>
+</html>

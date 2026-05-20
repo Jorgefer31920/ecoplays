@@ -1,0 +1,231 @@
+/* ===== GENERAL ===== */
+body {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: linear-gradient(160deg, #e8f5e9 0%, #c8e6c9 100%);
+  min-height: 100vh;
+  color: #111;
+}
+
+.page {
+  max-width: 720px;
+  margin: 40px auto 60px;
+  padding: 0 16px;
+}
+
+/* ===== ENCABEZADO ===== */
+.page-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #1b5e20;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ===== TARJETA DEL JUGADOR ===== */
+.player-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  margin-bottom: 24px;
+  border-left: 6px solid #4caf50;
+}
+
+.player-rank-badge {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #2e7d32;
+  min-width: 64px;
+  text-align: center;
+  line-height: 1;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.player-avatar {
+  font-size: 2rem;
+  background: #e8f5e9;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.player-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.player-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1b5e20;
+}
+
+.player-label {
+  font-size: 0.82rem;
+  color: #888;
+}
+
+.player-score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #e8f5e9;
+  border-radius: 12px;
+  padding: 12px 22px;
+  flex-shrink: 0;
+}
+
+.player-score-num {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #2e7d32;
+  line-height: 1;
+}
+
+.player-score-label {
+  font-size: 0.78rem;
+  color: #666;
+  margin-top: 3px;
+}
+
+/* ===== LEADERBOARD ===== */
+.leaderboard-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+.leaderboard-title {
+  font-size: 1.25rem;
+  color: #1b5e20;
+  margin: 0 0 20px;
+  font-weight: 800;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard-table thead tr {
+  background: #2e7d32;
+  color: white;
+}
+
+.leaderboard-table thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.leaderboard-table thead th:last-child {
+  text-align: right;
+}
+
+.leaderboard-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.15s;
+}
+
+.leaderboard-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Top 3 */
+.top-1 { background: linear-gradient(90deg, #fff9e0, #fff); }
+.top-2 { background: linear-gradient(90deg, #f4f4f4, #fff); }
+.top-3 { background: linear-gradient(90deg, #fff1ea, #fff); }
+
+.top-1:hover { background: #fff5cc !important; }
+.top-2:hover { background: #ebebeb !important; }
+.top-3:hover { background: #ffe8dc !important; }
+
+.leaderboard-table tbody tr:not(.top-1):not(.top-2):not(.top-3):hover {
+  background: #f9fdf9;
+}
+
+/* Fila del jugador actual */
+.is-player {
+  background: linear-gradient(90deg, #e3f5e3, #fff) !important;
+  font-weight: 600;
+}
+
+.is-player:hover {
+  background: #d4efd4 !important;
+}
+
+/* Celdas */
+.rank-cell {
+  padding: 14px 16px;
+  font-size: 1.4rem;
+  width: 56px;
+  text-align: center;
+}
+
+.rank-num {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #888;
+}
+
+.name-cell {
+  padding: 14px 16px;
+  font-size: 0.97rem;
+  color: #222;
+}
+
+.score-cell {
+  padding: 14px 16px;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: #2e7d32;
+  text-align: right;
+}
+
+/* Etiqueta "Tú" */
+.you-tag {
+  display: inline-block;
+  margin-left: 8px;
+  background: #4caf50;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  vertical-align: middle;
+  letter-spacing: 0.3px;
+}
+
+/* ===== NOTA PIE ===== */
+.footer-note {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.82rem;
+  color: #888;
+}

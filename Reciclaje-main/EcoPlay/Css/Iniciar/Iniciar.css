@@ -1,0 +1,299 @@
+/* --- CONFIGURACIÓN GENERAL --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Cambiado para permitir scroll en formularios largos */
+    align-items: center; /* Cambiado a center para centrar verticalmente en la pantalla */
+    min-height: 100vh;
+    background-color: #f1f8e9; /* Fondo verde pálido */
+    padding: 2rem 1rem; /* Añade espacio en los bordes para móviles */
+}
+
+/* --- TARJETA DEL LOGIN --- */
+.login-container {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(27, 94, 32, 0.15);
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #c8e6c9;
+    border-top: 5px solid #4caf50; /* Línea decorativa superior */
+}
+
+/* --- BOTÓN VOLVER --- */
+.back-link {
+    position: fixed; /* Cambiado a fixed para que siga la pantalla al hacer scroll */
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacio entre el ícono y el texto */
+    background-color: white;
+    color: #4caf50;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    border-radius: 50px; /* Diseño tipo píldora */
+    box-shadow: 0 4px 15px rgba(27, 94, 32, 0.1); /* Sombra elegante */
+    transition: all 0.3s ease;
+    border: 1px solid #c8e6c9;
+    z-index: 1000; /* Asegura que esté por encima de todo */
+}
+
+.back-link:hover {
+    background-color: #4caf50;
+    color: white;
+    transform: translateY(-3px); /* Se eleva un poco al pasar el mouse */
+    box-shadow: 0 8px 20px rgba(27, 94, 32, 0.2);
+}
+
+/* Dibuja la flecha desde el CSS para no ensuciar el HTML */
+.back-link::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background-color: currentColor; /* Toma automáticamente el color del texto (verde o blanco al pasar el mouse) */
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'%3E%3C/line%3E%3Cpolyline points='12 19 5 12 12 5'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'%3E%3C/line%3E%3Cpolyline points='12 19 5 12 12 5'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center;
+    transition: transform 0.3s ease;
+}
+
+.back-link:hover::before {
+    transform: translateX(-4px); /* Anima el ícono hacia la izquierda */
+}
+
+/* --- ENCABEZADO ECOPLAY --- */
+.brand-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.brand-header h1 {
+    text-align: center;
+    background-color:#1B5E20;
+    color: white;
+    font-family:'Poppins',sans-serif;
+}
+
+.deco-bar {
+    height: 6px;
+    background: linear-gradient(90deg, #81c784, #2e7d32, #81c784);
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+.deco-bar.top { width: 60%; margin-bottom: 5px; }
+.deco-bar.bottom { width: 40%; margin-top: 5px; }
+
+/* --- TÍTULOS SECUNDARIOS --- */
+.login-container h2 {
+    text-align: center;
+    color: #2e7d32;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+/* --- FORMULARIO Y CAMPOS --- */
+.input-group {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #558b2f;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 0.85rem;
+    border: 1.5px solid #c8e6c9;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #4caf50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+/* --- LÓGICA DEL OJO (CONTRASEÑA) --- */
+.password-wrapper {
+    position: relative; /* Base para posicionar el ojo adentro */
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 45px; /* Espacio para que el texto no choque con el ojo */
+}
+
+.toggle-btn {
+    position: absolute;
+    right: 12px; /* Lo pega a la derecha dentro del input */
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #4caf50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    z-index: 10;
+}
+
+/* --- BOTÓN INGRESAR --- */
+button[type="submit"] {
+    width: 100%;
+    padding: 0.9rem;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s;
+    margin-top: 1rem;
+}
+
+button[type="submit"]:hover {
+    background-color: #388e3c;
+}
+
+/* --- SEPARADOR Y BOTÓN GOOGLE --- */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.5rem 0 1rem 0;
+    color: #888;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #c8e6c9;
+}
+.divider::before { margin-right: .8em; }
+.divider::after { margin-left: .8em; }
+
+.google-btn {
+    width: 100%;
+    padding: 0.85rem;
+    background-color: #ffffff;
+    color: #555;
+    border: 1px solid #c8e6c9;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+.google-btn:hover {
+    background-color: #f9fbf9;
+    border-color: #4caf50;
+}
+.google-btn img {
+    width: 22px;
+    height: 22px;
+}
+
+/* --- MENSAJES DE ERROR --- */
+.error-msg {
+    color: #d32f2f;
+    font-size: 0.75rem;
+    display: block;
+    margin-top: 0.3rem;
+    min-height: 1rem;
+    font-weight: 500;
+}
+.register-container {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e8f5e9; /* Una línea muy sutil para separar */
+}
+
+.register-container p {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.register-link {
+    display: inline-block;
+    color: #2e7d32; /* Verde oscuro */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.register-link:hover {
+    color: #4caf50; /* Verde más claro al pasar el mouse */
+    text-decoration: underline;
+}
+.input-help {
+    display: block;
+    color: #666; /* Gris para que no distraiga tanto como el label */
+    font-size: 0.75rem;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* Opcional: que el texto de ayuda se vuelva verde cuando el usuario hace foco */
+.input-group input:focus + .input-help {
+    color: #4caf50;
+    transition: color 0.3s ease;
+}
+
+/* ===== RESPONSIVIDAD ===== */
+@media (max-width: 480px) {
+    .back-link {
+        top: 15px;
+        left: 15px;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+
+    .login-container {
+        padding: 2rem 1.5rem; /* Reduce el padding en pantallas pequeñas */
+    }
+
+    .brand-header h1 {
+        font-size: 1.8rem; /* Ajusta el tamaño del título */
+    }
+
+    .login-container h2 {
+        font-size: 1.1rem;
+    }
+
+    input, button[type="submit"] {
+        padding: 0.8rem;
+        font-size: 0.95rem;
+    }
+
+    .toggle-btn {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clasificaciones - EcoPlay</title>
+  <link rel="stylesheet" href="../../Css/a.css">
+  <link rel="stylesheet" href="../../Css/Clasificaciones/clasificaciones.css">
+  <link rel="icon" type="image/png" href="../../Imagenes/Basurin.png">
+  <script src="../../Javascript/Header/header.js"></script>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+    <h1>🏆 Clasificaciones</h1>
+    <p class="subtitle">Top jugadores de EcoPlay</p>
+  </div>
+
+  <!-- Tarjeta del jugador actual -->
+  <div class="player-card">
+    <div class="player-rank-badge" id="playerRank">#4</div>
+    <div class="player-info">
+      <div class="player-avatar">👤</div>
+      <div class="player-details">
+        <span class="player-name" id="playerName">TuNombre</span>
+        <span class="player-label">Tu posición actual</span>
+      </div>
+    </div>
+    <div class="player-score-box">
+      <span class="player-score-num" id="playerScore">720</span>
+      <span class="player-score-label">puntos</span>
+    </div>
+  </div>
+
+  <!-- Tabla top 10 -->
+  <div class="leaderboard-card">
+    <h2 class="leaderboard-title">🥇 Top 10 Jugadores</h2>
+    <table class="leaderboard-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Jugador</th>
+          <th>Puntaje</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+  </div>
+
+  <p class="footer-note">* Los datos se actualizarán al conectar la base de datos.</p>
+
+</div>
+
+<script>
+(() => {
+  // Datos de ejemplo — reemplazar con llamada a la BD
+  const TOP10 = [
+    { name: "Test1",    score: 980 },
+    { name: "Test2",  score: 945 },
+    { name: "Test3",  score: 870 },
+    { name: "TuNombre",    score: 720, isPlayer: true },
+    { name: "Test4",    score: 690 },
+    { name: "Test5",   score: 655 },
+    { name: "Test6",  score: 610 },
+    { name: "Test7", score: 580 },
+    { name: "Test8",  score: 540 },
+    { name: "Test9",     score: 500 },
+  ];
+
+  const medals = ["🥇", "🥈", "🥉"];
+
+  // Actualizar tarjeta del jugador
+  const playerEntry = TOP10.find(p => p.isPlayer);
+  if (playerEntry) {
+    const rank = TOP10.indexOf(playerEntry) + 1;
+    document.getElementById("playerRank").textContent = "#" + rank;
+    document.getElementById("playerName").textContent = playerEntry.name;
+    document.getElementById("playerScore").textContent = playerEntry.score.toLocaleString();
+  }
+
+  // Renderizar tabla
+  const tbody = document.getElementById("leaderboardBody");
+  TOP10.forEach((player, i) => {
+    const rank = i + 1;
+    const tr = document.createElement("tr");
+
+    if (player.isPlayer) tr.classList.add("is-player");
+    if (rank <= 3) tr.classList.add("top-" + rank);
+
+    tr.innerHTML = `
+      <td class="rank-cell">
+        ${rank <= 3
+          ? medals[rank - 1]
+          : `<span class="rank-num">${rank}</span>`}
+      </td>
+      <td class="name-cell">
+        ${player.name}
+        ${player.isPlayer ? '<span class="you-tag">Tú</span>' : ""}
+      </td>
+      <td class="score-cell">${player.score.toLocaleString()} pts</td>
+    `;
+    tbody.appendChild(tr);
+  });
+})();
+</script>
+
+</body>
+</html>

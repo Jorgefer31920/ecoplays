@@ -1,0 +1,36 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Fácil - Reciclaje</title>
+  <link rel="stylesheet" href="../../../Css/a.css">
+  <link rel="stylesheet" href="../../../Css/Quiz/facil/facil.css">
+  <link rel="icon" type="image/png" href="../../../Imagenes/Basurin.png">
+  <script src="../../../Javascript/Header/header.js"></script>
+</head>
+<body>
+
+  <section>
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <span id="numeroPregunta">Pregunta 1 de 10</span>
+      </div>
+
+      <div id="quiz-box">
+        <h2 id="pregunta"></h2>
+        <div id="opciones"></div>
+        <div id="dato-extra" class="dato-extra oculto"></div>
+        <button id="btnSiguiente" class="oculto">Siguiente pregunta →</button>
+      </div>
+
+      <div id="resultado" class="oculto">
+        <h2>¡Quiz completado! 🎉</h2>
+        <p id="puntuacion"></p>
+        <a href="../quiz.html">Volver a niveles</a>
+      </div>
+    </div>
+  </section>
+
+  <a href="../quiz.html" class="btn-regresar">← Regresar</a>
+  <script src="../../../Javascript/Quiz/facil/facil.js"></script>
+</body>
+</html>

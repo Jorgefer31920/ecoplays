@@ -1,0 +1,178 @@
+h1{
+    text-align: center;
+    background-color:#1B5E20;
+    color: white;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ===== GENERAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f0f4f0;
+  color: #333;
+}
+
+/* ===== CONTENEDOR QUIZ ===== */
+.quiz-container {
+  max-width: 700px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+/* ===== HEADER ===== */
+.quiz-header {
+  margin-bottom: 24px;
+}
+
+.quiz-header span {
+  font-size: 0.9rem;
+  color: #888;
+  font-weight: 500;
+}
+
+/* ===== PREGUNTA ===== */
+#pregunta {
+  font-size: 1.3rem;
+  color: #222;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* ===== OPCIONES ===== */
+#opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.opcion {
+  padding: 14px 20px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  background: white;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  color: #333;
+}
+
+.opcion:hover:not(:disabled) {
+  background-color: #e8f8f5;
+  border-color: #2ab5a5;
+  color: #2ab5a5;
+}
+
+.opcion.correcta {
+  background-color: #e8f8e8;
+  border-color: #4caf50;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.opcion.incorrecta {
+  background-color: #fdecea;
+  border-color: #f44336;
+  color: #c62828;
+}
+
+/* ===== DATO EXTRA ===== */
+.dato-extra {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background-color: #fff8e1;
+  border-left: 4px solid #ffc107;
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.dato-extra.correcto {
+  background-color: #e8f8e8;
+  border-left: 4px solid #4caf50;
+  color: #2e7d32;
+}
+
+/* ===== BOTON SIGUIENTE ===== */
+#btnSiguiente {
+  margin-top: 20px;
+  padding: 12px 32px;
+  background-color: #2ab5a5;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: block;
+  width: 100%;
+}
+
+#btnSiguiente:hover {
+  background-color: #229e90;
+}
+
+/* ===== RESULTADO ===== */
+#resultado {
+  text-align: center;
+  padding: 20px;
+}
+
+#resultado h2 {
+  font-size: 2rem;
+  color: #2ab5a5;
+  margin-bottom: 16px;
+}
+
+#resultado p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+#resultado a {
+  padding: 12px 32px;
+  background-color: #4caf50;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+#resultado a:hover {
+  background-color: #388e3c;
+}
+
+/* ===== BOTON REGRESAR ===== */
+.btn-regresar {
+  display: block;
+  text-align: center;
+  margin: 16px auto 40px;
+  color: #2ab5a5;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.btn-regresar:hover {
+  text-decoration: underline;
+}
+
+/* ===== OCULTO ===== */
+.oculto {
+  display: none;
+}

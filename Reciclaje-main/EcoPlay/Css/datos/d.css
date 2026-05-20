@@ -1,0 +1,83 @@
+/*mapa1*/
+#tablaEstados {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px auto;
+  max-width: 600px;
+}
+
+#tablaEstados th {
+  background-color: #2ab5a5;
+  color: white;
+  padding: 10px;
+  text-align: left;
+}
+
+#tablaEstados td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+#tablaEstados tr:hover {
+  opacity: 0.85;
+}
+
+canvas#miGrafica {
+  max-width: 500px;
+  margin: 20px auto;
+  display: block;
+}
+/*grafica 2*/
+
+canvas#miGrafica2 {
+  max-width: 700px;
+  margin: 20px auto;
+  display: block;
+}
+
+/*grafica 4*/
+#tablaDisposicion {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px auto;
+  max-width: 600px;
+}
+
+#tablaDisposicion th {
+  background-color: #5b2d8e;
+  color: white;
+  padding: 10px;
+  text-align: left;
+}
+
+#tablaDisposicion td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+#tablaDisposicion tr:hover {
+  opacity: 0.85;
+}
+/*grafica5*/
+
+canvas#miGrafica3 {
+  max-width: 500px;
+  margin: 20px auto;
+  display: block;
+}
+
+/* ===== RESPONSIVIDAD PARA TABLAS ===== */
+@media (max-width: 600px) {
+  /* Permite que las tablas se deslicen horizontalmente en pantallas pequeñas */
+  #tablaEstados, #tablaDisposicion {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+
+  #tablaEstados th, #tablaEstados td,
+  #tablaDisposicion th, #tablaDisposicion td {
+    padding: 8px 10px;
+  }
+}

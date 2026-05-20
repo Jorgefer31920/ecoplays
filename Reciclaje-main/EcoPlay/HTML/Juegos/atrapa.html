@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Juego: Atrapa lo reciclable</title>
+  <link rel="stylesheet" href="../../Css/a.css">
+  <link rel="icon" type="image/png" href="../../Imagenes/Basurin.png">
+  <script src="../../Javascript/Header/header.js"></script>
+  <style>
+    :root {
+      --green-strong: #2e7d32;
+      --green-dark:   #1b5e20;
+      --shadow:  0 10px 25px rgba(0,0,0,0.10);
+      --shadow2: 0 6px  16px rgba(0,0,0,0.10);
+    }
+
+    body {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      margin: 0;
+      text-align: center;
+      background: linear-gradient(#e8f5e9, #c8e6c9);
+      color: #111;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: 95%;
+      max-width: 1100px;
+      margin: 18px auto 40px;
+    }
+
+    h1 {
+      margin: 6px 0 6px;
+      font-size: 44px;
+      letter-spacing: 2px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .desc {
+      color: #444;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 0 auto 14px;
+    }
+
+    .pill {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 999px;
+      padding: 10px 14px;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      box-shadow: var(--shadow2);
+      font-size: 14px;
+    }
+
+    .pill b { color: var(--green-dark); }
+
+    button {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: var(--green-strong);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: var(--shadow2);
+      transition: background 0.2s;
+    }
+    button:hover { background: var(--green-dark); }
+
+    .msg { min-height: 18px; font-weight: 700; font-size: 14px; }
+    .ok  { color: #0a7a0a; }
+    .bad { color: #b00020; }
+
+    /* Área de juego */
+    #gameArea {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      height: 520px;
+      border: 2px solid rgba(0,0,0,0.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.92);
+      overflow: hidden;
+      margin: 0 auto 18px;
+      box-shadow: var(--shadow);
+    }
+
+    #bin {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .falling {
+      position: absolute;
+      top: -60px;
+      font-size: 22px;
+      padding: 6px 12px;
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* Resultados */
+    #results {
+      margin: 0 auto;
+      max-width: 980px;
+      border-radius: 18px;
+      padding: 20px 16px;
+      background: rgba(46,125,50,0.14);
+      border: 1px solid rgba(27,94,32,0.25);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    #results h3 {
+      margin: 0 0 12px;
+      color: var(--green-dark);
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    #results .row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    #results .box {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.10);
+      border-radius: 14px;
+      padding: 10px 18px;
+      min-width: 180px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      font-weight: 700;
+    }
+
+    .rules {
+      margin: 14px auto 0;
+      max-width: 980px;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .btn-menu {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 26px;
+      border-radius: 10px;
+      background: var(--green-strong);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow2);
+      transition: background 0.2s;
+    }
+    .btn-menu:hover { background: var(--green-dark); }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <h1>🎯 ATRAPA</h1>
+  <p class="desc">Muévete con <b>←</b> <b>→</b> y atrapa solo los objetos <b>reciclables</b>. Caen 15 objetos.</p>
+
+  <div class="topbar">
+    <div class="pill"><b>Puntaje (0–10):</b> <span id="score">0</span></div>
+    <div class="pill"><b>Aciertos:</b> <span id="hits">0</span></div>
+    <div class="pill"><b>Fallos:</b> <span id="misses">0</span></div>
+    <div class="pill"><b>Caídos:</b> <span id="dropped">0</span> / 15</div>
+    <button id="btnStart">Iniciar</button>
+    <button id="btnReset">Reiniciar</button>
+    <span class="msg" id="msg"></span>
+  </div>
+
+  <div id="gameArea">
+    <img id="bin" src="../../Imagenes/BoteReciclable.png" alt="Bote reciclable" />
+  </div>
+
+  <div id="results">
+    <h3>Resultados</h3>
+    <div class="row">
+      <div class="box">✅ Aciertos: <b id="finalHits">0</b></div>
+      <div class="box">❌ Fallos: <b id="finalMisses">0</b></div>
+      <div class="box">🏁 Puntaje final: <b id="finalScore">0</b> / 10</div>
+    </div>
+    <a href="juegos.html" class="btn-menu">← Volver al menú</a>
+  </div>
+
+  <p class="rules">
+    ✅ Acierto si atrapas reciclable o si dejas pasar NO reciclable. &nbsp;|&nbsp;
+    ❌ Fallo si atrapas NO reciclable o si dejas pasar un reciclable.
+  </p>
+
+</div>
+
+<span id="timeLeft" style="display:none"></span>
+
+<script>
+(() => {
+  // ===== Config =====
+  const TOTAL = 15;
+  const DROP_INTERVAL_MS = 900;   // cada cuánto aparece un objeto
+  const FALL_SPEED = 2.8;         // velocidad de caída
+  const BIN_SPEED = 16;           // velocidad del bote (teclas)
+
+  // Banco de objetos (mezcla de categorías)
+  const BANK = [
+    // reciclables (DEBEN ATRAPARSE)
+    { label:"🥤", name:"Botella PET", cat:"reciclable" },
+    { label:"🥫", name:"Lata", cat:"reciclable" },
+    { label:"📦", name:"Cartón limpio", cat:"reciclable" },
+    { label:"📰", name:"Periódico", cat:"reciclable" },
+    { label:"🍾", name:"Vidrio", cat:"reciclable" },
+    { label:"📄", name:"Hoja", cat:"reciclable" },
+
+    // orgánicos (DEBEN DEJARSE PASAR)
+    { label:"🍌", name:"Cáscara plátano", cat:"organico" },
+    { label:"🍎", name:"Corazón manzana", cat:"organico" },
+    { label:"🥬", name:"Restos verdura", cat:"organico" },
+    { label:"🥚", name:"Cáscara huevo", cat:"organico" },
+    { label:"☕", name:"Filtro café", cat:"organico" },
+
+    // inorgánicos (DEBEN DEJARSE PASAR)
+    { label:"🚬", name:"Colilla", cat:"inorganico" },
+    { label:"🧷", name:"Toallita húmeda", cat:"inorganico" },
+    { label:"🥡", name:"Unicel sucio", cat:"inorganico" },
+    { label:"🧴", name:"Popote plástico", cat:"inorganico" },
+    { label:"🍼", name:"Pañal", cat:"inorganico" },
+  ];
+
+  // ===== Utilidades =====
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+  function pickRandomSequence(arr, n){
+    const out = [];
+    const pool = shuffle(arr);
+    while(out.length < n){
+      out.push(pool[out.length % pool.length]);
+    }
+    return out;
+  }
+  function calcScore(hits,total){
+    return Math.round((hits/total)*10);
+  }
+  function setMsg(el, text, ok=true){
+    el.textContent = text;
+    el.className = "msg " + (ok ? "ok" : "bad");
+    if(text) setTimeout(()=>{ if(el.textContent===text) el.textContent=""; }, 900);
+  }
+  function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+  // ===== DOM =====
+  const gameArea = document.getElementById("gameArea");
+  const binEl = document.getElementById("bin");
+
+  const elScore = document.getElementById("score");
+  const elHits = document.getElementById("hits");
+  const elMisses = document.getElementById("misses");
+  const elDropped = document.getElementById("dropped");
+  const elTimeLeft = document.getElementById("timeLeft");
+  const msg = document.getElementById("msg");
+
+  const finalHits = document.getElementById("finalHits");
+  const finalMisses = document.getElementById("finalMisses");
+  const finalScore = document.getElementById("finalScore");
+
+  const btnStart = document.getElementById("btnStart");
+  const btnReset = document.getElementById("btnReset");
+
+  // ===== Estado =====
+  let running = false;
+  let hits = 0;       // aciertos (atrapar reciclable o dejar pasar no reciclable)
+  let misses = 0;     // fallos (atrapar no reciclable o dejar pasar reciclable)
+  let dropped = 0;
+
+  let seq = [];            // secuencia de 15 objetos
+  let spawnTimer = null;
+  let rafId = null;
+
+  let activeObj = null;    // objeto actual (solo 1 a la vez)
+  let keys = { left:false, right:false };
+
+  // posición del bote (X solamente)
+  let binX = 0;
+
+  function updateHUD(){
+    const score = calcScore(hits, TOTAL);
+    elScore.textContent = score;
+    elHits.textContent = hits;
+    elMisses.textContent = misses;
+    elDropped.textContent = dropped;
+
+    finalHits.textContent = hits;
+    finalMisses.textContent = misses;
+    finalScore.textContent = score;
+  }
+
+  function layoutBinInitial(){
+    const areaW = gameArea.clientWidth;
+    const binW = binEl.getBoundingClientRect().width || 140;
+    binX = (areaW - binW)/2;
+    binEl.style.left = binX + "px";
+    binEl.style.bottom = "18px"; // fijo Y
+  }
+
+  function spawnNext(){
+    if(!running) return;
+    if(activeObj) return; // uno a la vez
+
+    if(dropped >= TOTAL){
+      endGame();
+      return;
+    }
+
+    const item = seq[dropped];
+
+    const div = document.createElement("div");
+    div.className = "falling";
+    div.dataset.cat = item.cat;
+    div.dataset.name = item.name;
+    div.textContent = item.label + " " + item.name;
+
+    gameArea.appendChild(div);
+
+    // pos X aleatoria dentro del área
+    const areaW = gameArea.clientWidth;
+    const objW = div.getBoundingClientRect().width;
+    const objH = div.getBoundingClientRect().height;
+
+    const x = Math.floor(Math.random() * Math.max(1, areaW - objW - 10)) + 5;
+
+    div.style.left = x + "px";
+    div.style.top = "-60px";
+
+    activeObj = { el: div, x, y: -60, w: objW, h: objH, cat: item.cat };
+  }
+
+  function checkCatch(objRect, binRect){
+    return !(
+      objRect.right < binRect.left ||
+      objRect.left > binRect.right ||
+      objRect.bottom < binRect.top ||
+      objRect.top > binRect.bottom
+    );
+  }
+
+  function handleCatch(){
+    // Se atrapó el objeto activo
+    dropped++;
+
+    if(activeObj.cat === "reciclable"){
+      // ✅ Bien: atrapó reciclable
+      hits++;
+      setMsg(msg, "✅ Atrapaste reciclable", true);
+    } else {
+      // ❌ Mal: atrapó no reciclable
+      misses++;
+      setMsg(msg, "❌ Atrapaste NO reciclable", false);
+    }
+
+    activeObj.el.remove();
+    activeObj = null;
+    updateHUD();
+  }
+
+  function handleMissed(){
+    // El objeto tocó el fondo y no fue atrapado
+    dropped++;
+
+    if(activeObj.cat === "reciclable"){
+      // ❌ Mal: se le fue un reciclable
+      misses++;
+      setMsg(msg, "❌ Se te fue un reciclable", false);
+    } else {
+      // ✅ Bien: dejó pasar un NO reciclable (esto ahora suma acierto)
+      hits++;
+      setMsg(msg, "✅ Bien: lo dejaste pasar", true);
+    }
+
+    activeObj.el.remove();
+    activeObj = null;
+    updateHUD();
+  }
+
+  function gameLoop(){
+    // mover bote SOLO en X (aunque esté pausado, lo dejamos fijo si no corre)
+    const areaW = gameArea.clientWidth;
+    const binRect = binEl.getBoundingClientRect();
+    const binW = binRect.width;
+
+    if(running){
+      if(keys.left)  binX -= BIN_SPEED;
+      if(keys.right) binX += BIN_SPEED;
+      binX = clamp(binX, 0, areaW - binW);
+      binEl.style.left = binX + "px";
+      binEl.style.bottom = "18px"; // fijo Y
+    }
+
+    // mover objeto hacia abajo
+    if(running && activeObj){
+      activeObj.y += FALL_SPEED;
+      activeObj.el.style.top = activeObj.y + "px";
+
+      const objRect = activeObj.el.getBoundingClientRect();
+      const newBinRect = binEl.getBoundingClientRect();
+
+      // si toca el bote
+      if(checkCatch(objRect, newBinRect)){
+        handleCatch();
+      } else {
+        // si se va al fondo
+        const areaRect = gameArea.getBoundingClientRect();
+        if(objRect.top > areaRect.bottom){
+          handleMissed();
+        }
+      }
+    }
+
+    // terminar si ya cayeron 15
+    if(running && dropped >= TOTAL){
+      endGame();
+    }
+
+    rafId = requestAnimationFrame(gameLoop);
+  }
+
+  function startGame(){
+    if(running) return;
+
+    running = true;
+    btnStart.disabled = true;
+    setMsg(msg, "¡Empieza! Atrapa solo reciclables", true);
+
+    hits = 0; misses = 0; dropped = 0;
+    updateHUD();
+
+    seq = pickRandomSequence(BANK, TOTAL);
+
+    // limpiar restos
+    if(activeObj){
+      activeObj.el.remove();
+      activeObj = null;
+    }
+    gameArea.querySelectorAll(".falling").forEach(e => e.remove());
+
+    layoutBinInitial();
+
+    spawnTimer = setInterval(spawnNext, DROP_INTERVAL_MS);
+
+    elTimeLeft.textContent = "—"; // en este juego termina por 15 objetos
+  }
+
+  function endGame(){
+    if(!running) return;
+
+    running = false;
+    btnStart.disabled = false;
+
+    if(spawnTimer){
+      clearInterval(spawnTimer);
+      spawnTimer = null;
+    }
+    if(activeObj){
+      activeObj.el.remove();
+      activeObj = null;
+    }
+    gameArea.querySelectorAll(".falling").forEach(e => e.remove());
+
+    setMsg(msg, "🎉 Fin del juego. Revisa tus resultados.", true);
+  }
+
+  function resetGame(){
+    running = false;
+    btnStart.disabled = false;
+
+    if(spawnTimer){
+      clearInterval(spawnTimer);
+      spawnTimer = null;
+    }
+    if(activeObj){
+      activeObj.el.remove();
+      activeObj = null;
+    }
+    gameArea.querySelectorAll(".falling").forEach(e => e.remove());
+
+    hits = 0; misses = 0; dropped = 0;
+    updateHUD();
+    elTimeLeft.textContent = "—";
+
+    setMsg(msg, "Listo. Presiona Iniciar.", true);
+    layoutBinInitial();
+  }
+
+  // Teclado (solo X)
+  window.addEventListener("keydown", (e) => {
+    if(e.key === "ArrowLeft") keys.left = true;
+    if(e.key === "ArrowRight") keys.right = true;
+  });
+  window.addEventListener("keyup", (e) => {
+    if(e.key === "ArrowLeft") keys.left = false;
+    if(e.key === "ArrowRight") keys.right = false;
+  });
+
+  btnStart.addEventListener("click", startGame);
+  btnReset.addEventListener("click", resetGame);
+
+  // Init
+  layoutBinInitial();
+  updateHUD();
+  setMsg(msg, "Listo. Presiona Iniciar.", true);
+  rafId = requestAnimationFrame(gameLoop);
+})();
+</script>
+
+</body>
+</html>

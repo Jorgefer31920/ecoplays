@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - EcoPlay</title>
+    <!-- Enlazamos los estilos propios del perfil -->
+    <link rel="stylesheet" href="../../Css/Perfil/perfil.css">
+</head>
+<body>
+    
+    <!-- Contenedor principal del perfil -->
+    <main class="profile-main">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <h2>Mi Perfil</h2>
+            </div>
+
+            <div class="profile-info">
+                <div class="info-group">
+                    <label>Nombre Completo</label>
+                    <p id="user-name">Juan Pérez</p>
+                </div>
+                <div class="info-group">
+                    <label>Correo Electrónico</label>
+                    <p id="user-email">juan.perez@example.com</p>
+                </div>
+                <div class="info-group">
+                    <label>Usuario</label>
+                    <p id="user-username">juanp_eco</p>
+                </div>
+                <div class="info-group">
+                    <label>Puntos Eco ♻️</label>
+                    <p id="user-points">150 Pts</p>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button class="btn-edit" id="btn-edit">Editar Perfil</button>
+                <button class="btn-logout" id="btn-logout">Cerrar Sesión</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Inyección del Header -->
+    <script src="../../Javascript/Header/header.js"></script>
+    <!-- Lógica del Perfil -->
+    <script src="../../Javascript/Perfil/perfil.js"></script>
+</body>
+</html>
